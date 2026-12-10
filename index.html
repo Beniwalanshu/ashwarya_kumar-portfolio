@@ -853,9 +853,9 @@
 
             <!-- Modal Footer -->
             <div class="p-5 sm:px-7 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-navy-950/60 flex flex-wrap items-center justify-end gap-3">
-                <a href="https://github.com/Beniwalanshu" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-slate-200/80 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-slate-800 dark:text-white text-sm font-semibold transition-colors inline-flex items-center gap-2">
+                <a id="modal-github-btn" href="https://github.com/Beniwalanshu" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-slate-200/80 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-slate-800 dark:text-white text-sm font-semibold transition-colors inline-flex items-center gap-2">
                     <i class="fa-brands fa-github"></i>
-                    GitHub Profile
+                    <span id="modal-github-text">GitHub Profile</span>
                 </a>
                 <button type="button" onclick="showToast('Interactive demo preview coming soon!', 'info')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold shadow-md shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all inline-flex items-center gap-2">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -989,7 +989,8 @@
                     "Analyzed Movies vs. TV Shows distribution, top content-producing countries, and ratings.",
                     "Identified content addition trends over the years and average movie durations."
                 ],
-                stack: ["Python", "Pandas", "Data Cleaning", "EDA", "Jupyter Notebook"]
+                stack: ["Python", "Pandas", "Data Cleaning", "EDA", "Jupyter Notebook"],
+                github: "https://github.com/Beniwalanshu/netflix-movies-tv-shows-eda"
             },
             {
                 id: 10,
@@ -1321,6 +1322,16 @@
                     ${tech}
                 </span>
             `).join("");
+
+            const githubBtn = document.getElementById("modal-github-btn");
+            const githubText = document.getElementById("modal-github-text");
+            if (project.github) {
+                githubBtn.href = project.github;
+                githubText.textContent = "View Project on GitHub";
+            } else {
+                githubBtn.href = "https://github.com/Beniwalanshu";
+                githubText.textContent = "GitHub Profile";
+            }
 
             modal.classList.remove("hidden");
             modal.classList.add("flex");
